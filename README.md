@@ -1,8 +1,18 @@
 # Google Trends Research Kit
 
-把 Google Trends 官方教程里的方法，转成可以检索、复核和调用的中文研究工具。适用于欧美市场的日用品选品、图书选题、内容排期与市场分析。
+**用 Google Trends 做选品、图书选题和市场分析**
 
-[打开方法库演示](https://baoshuai921.github.io/google-trends-research-kit/) · [阅读五页课件样章](https://baoshuai921.github.io/google-trends-research-kit/sample/) · [跑通一个例子](docs/example.md) · [反馈问题](https://github.com/BaoShuai921/google-trends-research-kit/issues/new/choose)
+美国买家搜收纳盒时，更常用 `storage bin` 还是 `storage box`？跟着[收纳盒案例](docs/example.md)把两个词放进同一张图，找出哪些高峰每年都会出现，再结合备货周期安排试售。
+
+**[打开中文方法库](https://baoshuai921.github.io/google-trends-research-kit/)** · [看五页图文样章](https://baoshuai921.github.io/google-trends-research-kit/sample/) · [下载离线包](https://github.com/BaoShuai921/google-trends-research-kit/releases/latest) · [安装技能](#安装为项目技能)
+
+| 从你的问题开始 | 跟着案例练习 |
+| --- | --- |
+| [日用品选品](https://baoshuai921.github.io/google-trends-research-kit/#storage) | 美国收纳盒的旺季每年都一样吗？比较叫法，核对起涨月份。 |
+| [图书选题](https://baoshuai921.github.io/google-trends-research-kit/#books) | 儿童自然观察书可以从哪些主题切入？用相关查询筛选读者关心的内容。 |
+| [市场比较](https://baoshuai921.github.io/google-trends-research-kit/#markets) | 英美两地何时关注保温杯？固定同一个词，比较两国的搜索节奏。 |
+
+案例提供可复核的操作步骤。请用自己的查询结果和业务数据验证市场判断。有帮助的话，欢迎点 **Star** 方便下次找回，或[告诉我你卡在哪一步](https://github.com/BaoShuai921/google-trends-research-kit/issues/new/choose)。
 
 **English:** A Chinese-first Google Trends research kit with 34 searchable methods, source timestamps, annotated lessons and a reusable Agent Skill. It helps plan and interpret research; arbitrary-keyword historical data requires web access or an approved API.
 
@@ -20,7 +30,9 @@
 
 ## 一分钟试用
 
-不需要账号即可使用本地方法库。[下载仓库 ZIP](https://github.com/BaoShuai921/google-trends-research-kit/archive/refs/heads/main.zip)、解压，用浏览器打开 `docs/index.html`。网页不加载外部字体、分析脚本或前端依赖。
+查阅方法无需注册。下载 [Release 里的离线 ZIP](https://github.com/BaoShuai921/google-trends-research-kit/releases/latest) 或[仓库源码](https://github.com/BaoShuai921/google-trends-research-kit/archive/refs/heads/main.zip)，解压后用浏览器打开 `docs/index.html`。离线查阅无需联网，外部视频和官方文档需联网打开。
+
+方法检索在浏览器内完成。项目官方 GitHub Pages 上的方法库和样章使用 [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) 汇总访问和性能数据。检索词不会写入网址或提交给统计服务。本地打开以及其他域名托管时不加载统计脚本。
 
 运行脚本需要 **Node.js 22 或更高版本**，无需 `npm install`。在仓库根目录执行：
 

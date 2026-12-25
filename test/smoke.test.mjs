@@ -1,4 +1,5 @@
 import test from 'node:test';
+import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -65,4 +66,35 @@ test('static demo uses the current methods and includes the chapter entry', asyn
   assert.ok(!html.includes('__DATA__'));
   assert.ok(!/<script\b[^>]+src=/i.test(html));
   for (let n = 1; n <= 5; n++) await fs.access(path.join(root, `docs/assets/sample-0${n}.png`));
+});
+
+test('each research entry in the README resolves to published method cards', async () => {
+  const readme = await fs.readFile(path.join(root,'README.md'),'utf8');
+  const html = await fs.readFile(path.join(root,'docs/index.html'),'utf8');
+  const ids = new Set(JSON.parse(html.match(/const methods=(.*);/)[1]).map(m=>m.id));
+  const links = [...readme.matchAll(/google-trends-research-kit\/#([a-z]+)\)/g)].map(m=>m[1]);
+  assert.deepEqual(links, ['storage','books','markets']);
+  for (const id of links) {
+    const fields = html.match(new RegExp('id="'+id+'" data-methods="([^"]+)"'))[1].split(' ');
+    assert.ok(fields.length && fields.every(key=>ids.has(key)), id);
+  }
+});
+
+test('only the two production pages request the analytics module', async () => {
+  const base = 'https://baoshuai921.github.io/google-trends-research-kit/';
+  for (const file of ['docs/index.html','docs/sample/index.html']) {
+    const html = await fs.readFile(path.join(root,file),'utf8');
+    const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+    for (const code of scripts) new vm.Script(code);
+    const loaders=scripts.filter(code=>code.includes('static.cloudflareinsights.com'));
+    assert.equal(loaders.length,1);
+    for (const [url,expected] of [[base,1],[base+'index.html',1],[base+'sample/',1],[base+'sample/index.html',1],
+      ['file:///tmp/docs/index.html',0],['http://localhost:3000/',0],['https://baoshuai921.github.io/other/',0],
+      ['https://fork.example/google-trends-research-kit/',0]]) {
+      const loaded=[];
+      const document={createElement:()=>({dataset:{}}),head:{append:node=>loaded.push(node.src)}};
+      vm.runInNewContext(loaders[0],{location:new URL(url),document});
+      assert.deepEqual(loaded,expected ? ['https://static.cloudflareinsights.com/beacon.min.js'] : [],url);
+    }
+  }
 });

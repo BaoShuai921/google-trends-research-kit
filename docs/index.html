@@ -2,7 +2,15 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Google Trends 方法库</title>
+<title>Google Trends 中文方法库 | 选品、图书选题与市场分析的 34 条方法</title>
+<link rel="canonical" href="https://baoshuai921.github.io/google-trends-research-kit/">
+<meta property="og:url" content="https://baoshuai921.github.io/google-trends-research-kit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Google Trends 中文方法库 · 34 条研究方法">
+<meta property="og:description" content="从收纳盒、儿童自然观察书和保温杯三个例子开始，练习选品、选题与市场比较。附五页图文样章与 Agent Skill。">
+<meta property="og:image" content="https://baoshuai921.github.io/google-trends-research-kit/assets/share.png">
+<meta property="og:image:alt" content="Google Trends Research Kit 中文方法库，34 条方法与三个案例">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="34 条可检索的 Google Trends 中文研究方法、官方来源定位与带标注课件。用于选品、图书选题和市场分析。">
 <style>
 *{box-sizing:border-box}
@@ -24,15 +32,49 @@ a{color:#155d86;text-underline-offset:3px}small{display:block;color:#4d6272}
 footer{margin-top:26px;border-top:1px solid #cbdbdf;padding-top:18px;color:#4d6272;font-size:15px}
 .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
 button{font:inherit;background:#08746b;color:white;border:0;border-radius:6px;padding:12px 20px;cursor:pointer}
-@media(max-width:740px){.grid{grid-template-columns:1fr}h1{font-size:29px}header{padding:28px 24px}}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.cases a{display:block;text-decoration:none;border:1px solid #c7d9d8;border-radius:10px;background:white;color:#142e42;padding:16px 18px;font-weight:600;line-height:1.5}
+.cases span{display:block;color:#08746b;font-size:14px;margin-bottom:6px}
+.cases a:hover,.cases a[aria-current]{background:#e0f6ef;border-color:#08746b}
+.case{padding:20px 24px;background:#e7f3ef;border-left:4px solid #08746b;margin-bottom:24px;scroll-margin:18px}
+.case ol{padding-left:22px}.case li+li{margin-top:6px}.case p{color:#35566a;font-size:16px}
+.case:target{display:block}.case:not(:target){display:none}
+.notice{font-size:15px;color:#496075}
+@media(max-width:740px){.grid,.cases{grid-template-columns:1fr}.cases{gap:8px}.cases a{padding:12px 14px}.cases span{display:inline;margin-right:10px}h1{font-size:29px}header{padding:28px 20px}main{padding:20px 16px}input{min-width:0;flex-basis:100%}nav{gap:8px 16px}article{padding:18px}.case{padding:16px}}
 @media print{form{display:none}.grid{display:block}article{break-inside:avoid;margin-bottom:15px}}
 </style>
 <header>
-<h1>Google Trends 方法库</h1>
-<p>34 条方法，覆盖官方十集教程。按业务问题检索操作、解释边界与视频定位。中文规则保留英文术语，核对日期为 2026 年 11 月 18 日。</p>
+<h1>Google Trends 中文方法库</h1>
+<p>做选品、图书选题和市场比较。试一个研究问题，或直接检索 34 条方法。每条都附操作步骤、解读提示和官方视频时间点。</p>
 <nav aria-label="试用入口"><a href="sample/index.html">五页课件样章</a><a href="https://github.com/BaoShuai921/google-trends-research-kit#安装为项目技能">安装技能与脚本</a><a href="https://github.com/BaoShuai921/google-trends-research-kit/blob/main/docs/example.md">跑通一个例子</a><a href="https://github.com/BaoShuai921/google-trends-research-kit/issues/new/choose">使用反馈</a></nav>
 </header>
 <main>
+<div class="cases" aria-label="三个研究案例">
+<a href="#storage"><span>01　日用品选品 ↘</span>美国收纳盒的旺季每年都一样吗？</a>
+<a href="#books"><span>02　图书选题 ↘</span>儿童自然观察书可以从哪些主题切入？</a>
+<a href="#markets"><span>03　市场比较 ↘</span>英国和美国何时关注保温杯？</a>
+</div>
+<section class="case" id="storage" data-methods="multilingual same-scale seasonality market-assortment">
+<h2>美国收纳盒 · 找出反复出现的旺季</h2>
+<ol><li>在美国地区同图比较 storage box 和 storage bin，两项都选“搜索字词”。固定所有类别、网页搜索和 2021 至 2025 年。</li>
+<li>按年记录每个词的起涨月份、峰值和回落时间。检查单年尖峰是否与促销或新闻有关。</li>
+<li>用重复出现的起涨月份减去生产和运输所需时间，再用真实订单核定试售数量。</li></ol>
+<p>搜索兴趣无法直接换算成销量。<a href="sample/index.html">查看带标注的操作截图</a> · <a href="https://github.com/BaoShuai921/google-trends-research-kit/blob/main/docs/example.md">复现查询计划</a></p>
+</section>
+<section class="case" id="books" data-methods="seo-keywords related-top-rising data-sample seasonality">
+<h2>儿童自然观察书 · 从搜索意图筛选章节</h2>
+<ol><li>将地区设为美国，先查过去 12 个月的 nature journal for kids。若数据太少，改查 nature journal，另记扩大后的读者范围。</li>
+<li>在相关查询的 Top 与 Rising 中记录原词，按年龄、观察对象和使用场景分组，剔除只想下载免费模板等不符合目标的查询。</li>
+<li>取两个候选主题同图比较过去五年的走势，再对照同类童书目录和读者评论。为每个候选写一句“给谁、解决什么问题”。</li></ol>
+<p>上升百分比可能来自低基数。搜索热度还需结合家长购买需求和内容可行性评估。</p>
+</section>
+<section class="case" id="markets" data-methods="cross-market multilingual data-normalization same-period">
+<h2>英美保温杯 · 对齐两个市场的时间线</h2>
+<ol><li>在同一比较中添加两次 insulated water bottle，均为搜索字词。用单项筛选将地区分别设为英国、美国。</li>
+<li>固定相同的五年日期、类别和搜索类型。逐年记录两国起涨月份和峰值周，排除未结束的统计周期。</li>
+<li>分市场复查当地叫法，结合订单、物流和库存分别倒排上架时间。保留两次查询各自的设置。</li></ol>
+<p>这里比较的是相对搜索兴趣。两国市场容量还需要额外的销售证据。</p>
+</section>
 <form>
 <input id="q" type="search" aria-label="检索方法" placeholder="试试 季节性、YouTube、广告 ROI 或 Breakout">
 <select id="mode" aria-label="选择主题"><option value="">全部主题</option></select>
@@ -40,6 +82,8 @@ button{font:inherit;background:#08746b;color:white;border:0;border-radius:6px;pa
 </form>
 <p id="count" role="status"></p>
 <div id="list" class="grid"></div>
+<p class="notice"><a href="https://github.com/BaoShuai921/google-trends-research-kit/releases/latest">下载离线包</a> · <a href="https://github.com/BaoShuai921/google-trends-research-kit">在 GitHub 点 Star 收藏</a> · <a href="https://github.com/BaoShuai921/google-trends-research-kit/issues/new/choose">说说你卡在哪一步</a></p>
+<p class="notice">原方法资料核对日期为 2026 年 11 月 18 日。示例用于演示研究步骤，实际行情请自行查询。检索在浏览器内进行。仅本站线上版使用 <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> 汇总页面访问和性能，离线版不加载统计脚本。</p>
 <footer>本工具为独立编排的中文方法库，使用 AI 辅助整理。Google Trends 是 Google LLC 的商标，本工具与 Google 无关联或背书关系。每条均附方法出处。原创文字：BaoShuai921，CC BY 4.0；代码：MIT。当前页面与数据渠道见<a href="https://github.com/BaoShuai921/google-trends-research-kit/blob/main/skills/google-trends-research/references/access.md">账号与授权说明</a>；第三方材料的许可分界见<a href="https://github.com/BaoShuai921/google-trends-research-kit/blob/main/NOTICE.md">NOTICE</a>。</footer>
 </main>
 <script>
@@ -55,10 +99,12 @@ function el(tag,value,cls){
 function link(label,url){
  const node=el('a',label);node.href=url;node.target='_blank';node.rel='noopener noreferrer';return node;
 }
+let selected=null;
 function render(){
  const words=q.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
- const found=methods.filter(m=>(!mode.value||m.mode===mode.value)&&words.every(w=>[m.zh,m.en,m.tags,m.action,m.limit].join(' ').toLocaleLowerCase().includes(w)));
- list.replaceChildren();count.textContent='显示 '+found.length+' / '+methods.length+' 条';
+ const found=selected ? selected.dataset.methods.split(' ').map(id=>methods.find(m=>m.id===id)) :
+ methods.filter(m=>(!mode.value||m.mode===mode.value)&&words.every(w=>[m.zh,m.en,m.tags,m.action,m.limit].join(' ').toLocaleLowerCase().includes(w)));
+ list.replaceChildren();count.textContent=selected?'本案例推荐 '+found.length+' 条方法 · 输入关键词、选择主题或重置可检索全部方法':'显示 '+found.length+' / '+methods.length+' 条';
  for(const method of found){
   const card=el('article','');
   card.append(el('small',labels[method.mode]+' · 第 '+String(method.video).padStart(2,'0')+' 集'),el('h2',method.zh),el('div',method.en,'english'),el('h3','操作'),el('p',method.action),el('h3','解释边界'),el('p',method.limit));
@@ -68,9 +114,40 @@ function render(){
  }
  if(!found.length)list.append(el('p','没有匹配条目。可尝试更短的词或切换主题。'));
 }
-q.addEventListener('input',render);mode.addEventListener('change',render);
+const caseLinks=document.querySelectorAll('.cases a');
+function chooseCase(){
+ selected=[...document.querySelectorAll('.case')].find(item=>'#'+item.id===location.hash);
+ for(const link of caseLinks){
+  if(selected&&link.hash===location.hash)link.setAttribute('aria-current','location');
+  else link.removeAttribute('aria-current');
+ }
+ q.value='';mode.value='';render();
+}
+function searchAll(){
+ if(selected){
+  const form=document.querySelector('form'),top=form.getBoundingClientRect().top;
+  history.replaceState(null,'',location.href.split('#')[0]);
+  selected=null;
+  for(const link of caseLinks)link.removeAttribute('aria-current');
+  window.scrollBy(0,form.getBoundingClientRect().top-top);
+ }
+ render();
+}
+window.addEventListener('hashchange',chooseCase);
+q.addEventListener('input',searchAll);mode.addEventListener('change',searchAll);
 document.querySelector('form').addEventListener('submit',event=>event.preventDefault());
-document.querySelector('form').addEventListener('reset',()=>setTimeout(render,0));
-render();
+document.querySelector('form').addEventListener('reset',()=>setTimeout(searchAll,0));
+chooseCase();
+</script>
+<script>
+// Cloudflare Web Analytics public site identifier. Never load for file://, local previews or forks.
+if (location.origin === 'https://baoshuai921.github.io' &&
+    /^\/google-trends-research-kit\/(?:sample\/)?(?:index\.html)?$/.test(location.pathname)) {
+  const beacon=document.createElement('script');
+  beacon.type='module';
+  beacon.src='https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.dataset.cfBeacon=JSON.stringify({token:'be4ad0c651214fedb6cdf1a7f5c1b284'});
+  document.head.append(beacon);
+}
 </script>
 </html>
